@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", sans-serif;
+    color: #334155;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #062450;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0086D9;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#F77A09] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#DF6C06] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-5 py-3 text-sm font-semibold text-[#062450] transition hover:border-[#0086D9] hover:text-[#0086D9];
+  }
+
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#062450] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0C3570];
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#F77A09];
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 22px;
+    height: 2px;
+    background-color: #F77A09;
+    border-radius: 999px;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#062450] placeholder-[#94A3B8] transition focus:border-[#0086D9] focus:outline-none focus:ring-2 focus:ring-[#0086D9]/15;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Rich text content from TipTap blog editor */
+.article-prose {
+  letter-spacing: 0.005em;
+  word-spacing: 0.01em;
+  overflow-wrap: break-word;
+}
+
+.article-prose h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #062450;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  scroll-margin-top: 6rem;
+}
+
+.article-prose h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #062450;
+  margin-top: 1.75rem;
+  margin-bottom: 0.6rem;
+  scroll-margin-top: 6rem;
+}
+
+.article-prose p {
+  line-height: 1.8;
+  letter-spacing: 0.005em;
+  margin-bottom: 1.2rem;
+  color: #334155;
+}
+
+.article-prose ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.article-prose ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.article-prose li {
+  line-height: 1.75;
+  letter-spacing: 0.005em;
+  margin-bottom: 0.45rem;
+}
+
+.article-prose a {
+  color: #0086D9;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.article-prose blockquote {
+  border-left: 4px solid #F77A09;
+  background: #F4F7FB;
+  padding: 1rem 1.25rem;
+  border-radius: 0 10px 10px 0;
+  margin: 1.25rem 0;
+  color: #062450;
+  font-weight: 500;
+}
+
+.article-prose code {
+  background: #F4F7FB;
+  color: #062450;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.article-prose img {
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  width: 100%;
+  height: auto;
+}
+
+/* TipTap editor canvas */
+.ProseMirror {
+  outline: none;
+  min-height: 260px;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #94a3b8;
+  pointer-events: none;
+  height: 0;
+}
