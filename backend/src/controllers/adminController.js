@@ -77,13 +77,16 @@ export const listLeads = asyncHandler(async (req, res) => {
   if (req.query.status && req.query.status !== 'all') filter.status = req.query.status;
   if (req.query.type && req.query.type !== 'all') filter.type = req.query.type;
   if (req.query.search) {
-    const q = String(req.query.search).trim();
-    filter.$or = [
-      { name: { $regex: q, $options: 'i' } },
-      { email: { $regex: q, $options: 'i' } },
-      { website: { $regex: q, $options: 'i' } },
-      { serviceName: { $regex: q, $options: 'i' } },
-    ];
+    const q = String(req.query.search).trim().slice(0, 100);
+    if (q) {
+      const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      filter.$or = [
+        { name: { $regex: safe, $options: 'i' } },
+        { email: { $regex: safe, $options: 'i' } },
+        { website: { $regex: safe, $options: 'i' } },
+        { serviceName: { $regex: safe, $options: 'i' } },
+      ];
+    }
   }
   const leads = await Lead.find(filter).sort({ createdAt: -1 }).lean();
   res.json({ success: true, data: leads });

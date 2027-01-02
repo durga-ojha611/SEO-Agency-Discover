@@ -31,10 +31,25 @@ async function start() {
 
   const shutdown = (signal) => {
     console.log(`[Server] Received ${signal}, shutting down gracefully...`);
+    const forceExit = setTimeout(() => {
+      console.warn('[Server] Forcing exit after shutdown timeout.');
+      process.exit(0);
+    }, 5000);
+    forceExit.unref?.();
+
     server.close(async () => {
+      clearTimeout(forceExit);
       await disconnectDB().catch(() => {});
       process.exit(0);
     });
+
+    // Close keep-alive & open SSE connections so restarts never hang
+    if (typeof server.closeIdleConnections === 'function') {
+      server.closeIdleConnections();
+    }
+    if (typeof server.closeAllConnections === 'function') {
+      server.closeAllConnections();
+    }
   };
 
   process.on('SIGINT', () => shutdown('SIGINT'));

@@ -7,6 +7,7 @@ const AuthContext = createContext({
   loading: true,
   login: async () => {},
   logout: async () => {},
+  refreshSession: async () => {},
 });
 
 export function AdminAuthProvider({ children }) {
@@ -50,7 +51,15 @@ export function AdminAuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ admin, loading: loading || (isAdminRoute && !checked), login, logout }}>
+    <AuthContext.Provider
+      value={{
+        admin,
+        loading: loading || (isAdminRoute && !checked),
+        login,
+        logout,
+        refreshSession: checkSession,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

@@ -5,6 +5,11 @@ export const loginSchema = z.object({
   password: z.string().min(6, 'Password must be at least 6 characters'),
 });
 
+export const changeEmailSchema = z.object({
+  newEmail: z.string().trim().toLowerCase().email('Please enter a valid new email address').max(180),
+  currentPassword: z.string().min(1, 'Current password is required to change your email'),
+});
+
 export const leadCreateSchema = z.object({
   name: z.string().trim().min(2, 'Full name is required').max(120),
   email: z.string().trim().email('A valid email address is required').max(180),

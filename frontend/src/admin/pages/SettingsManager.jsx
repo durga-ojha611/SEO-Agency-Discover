@@ -1,16 +1,45 @@
 import { useEffect, useState } from 'react';
-import { Save, Loader2, Upload, Lock, Eye, EyeOff } from 'lucide-react';
+import { Save, Loader2, Upload, Lock, Mail, Eye, EyeOff } from 'lucide-react';
 import { adminApi, getApiError } from '../../services/api';
 import { useSettings } from '../../context/SettingsContext';
+import { useAdminAuth } from '../context/AuthContext';
 
 export default function SettingsManager() {
   const { refreshSettings } = useSettings();
+  const { admin, refreshSession } = useAdminAuth();
   const [form, setForm] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+
+  // Admin email change state
+  const [emailForm, setEmailForm] = useState({ newEmail: '', currentPassword: '' });
+  const [emailShowPw, setEmailShowPw] = useState(false);
+  const [emailSaving, setEmailSaving] = useState(false);
+  const [emailMessage, setEmailMessage] = useState('');
+  const [emailError, setEmailError] = useState('');
+
+  const handleEmailChange = async (e) => {
+    e.preventDefault();
+    setEmailMessage('');
+    setEmailError('');
+    setEmailSaving(true);
+    try {
+      const res = await adminApi.changeEmail({
+        newEmail: emailForm.newEmail.trim(),
+        currentPassword: emailForm.currentPassword,
+      });
+      await refreshSession();
+      setEmailMessage(res.message || 'Admin login email updated successfully.');
+      setEmailForm({ newEmail: '', currentPassword: '' });
+    } catch (err) {
+      setEmailError(getApiError(err, 'Could not change admin email.'));
+    } finally {
+      setEmailSaving(false);
+    }
+  };
 
   // Admin password change state
   const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
@@ -231,6 +260,76 @@ export default function SettingsManager() {
           <button type="submit" disabled={saving} className="btn-primary px-6 py-3">
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             Save All Settings
+          </button>
+        </div>
+      </form>
+
+      {/* Admin Security: Change Login Email */}
+      <form onSubmit={handleEmailChange} className="rounded-card border border-[#E2E8F0] bg-white p-6 space-y-4">
+        <div className="flex items-center gap-2.5 border-b border-[#E2E8F0] pb-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E3F3FD] text-[#0086D9]">
+            <Mail className="h-4 w-4" />
+          </span>
+          <div>
+            <h2 className="text-base font-bold text-[#062450]">Admin Security — Change Login Email</h2>
+            <p className="text-xs text-[#64748B]">
+              Current email: <span className="font-semibold text-[#062450]">{admin?.email || '—'}</span>
+            </p>
+          </div>
+        </div>
+
+        {emailMessage && (
+          <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm text-emerald-700">
+            {emailMessage}
+          </div>
+        )}
+        {emailError && (
+          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">
+            {emailError}
+          </div>
+        )}
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1 block text-xs font-bold text-[#062450]">New Admin Email</label>
+            <input
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="newadmin@yourdomain.com"
+              value={emailForm.newEmail}
+              onChange={(e) => setEmailForm({ ...emailForm, newEmail: e.target.value })}
+              className="input-field"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-bold text-[#062450]">Current Password</label>
+            <div className="relative">
+              <input
+                type={emailShowPw ? 'text' : 'password'}
+                required
+                autoComplete="current-password"
+                value={emailForm.currentPassword}
+                onChange={(e) => setEmailForm({ ...emailForm, currentPassword: e.target.value })}
+                className="input-field pr-10"
+              />
+              <button
+                type="button"
+                onClick={() => setEmailShowPw((prev) => !prev)}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#062450]"
+                aria-label="Toggle password visibility"
+              >
+                {emailShowPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex justify-end">
+          <button type="submit" disabled={emailSaving} className="btn-navy px-5 py-2.5 text-xs">
+            {emailSaving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Mail className="h-3.5 w-3.5" />}
+            {emailSaving ? 'Updating...' : 'Update Login Email'}
           </button>
         </div>
       </form>

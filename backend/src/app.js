@@ -10,6 +10,8 @@ import publicRoutes from './routes/publicRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import seoRoutes from './routes/seoRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { sanitizeRequest } from './middleware/sanitizeRequest.js';
+import { apiLimiter } from './middleware/rateLimiters.js';
 
 export function createApp() {
   const app = express();
@@ -46,11 +48,13 @@ export function createApp() {
   app.use(cookieParser());
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: true, limit: '2mb' }));
+  app.use(sanitizeRequest);
 
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
 
   app.use('/', seoRoutes);
+  app.use('/api', apiLimiter);
   app.use('/api', publicRoutes);
   app.use('/api/admin', adminRoutes);
 

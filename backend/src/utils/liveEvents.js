@@ -1,6 +1,18 @@
 const clients = new Set();
+const clientsByIp = new Map();
+const MAX_CLIENTS_PER_IP = 8;
 
 export function sseHandler(req, res) {
+  const ip = req.ip || req.socket?.remoteAddress || 'unknown';
+  const current = clientsByIp.get(ip) || 0;
+  if (current >= MAX_CLIENTS_PER_IP) {
+    res.status(429).json({
+      success: false,
+      message: 'Too many live event connections from this IP.',
+    });
+    return;
+  }
+
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache, no-transform');
   res.setHeader('Connection', 'keep-alive');
@@ -11,6 +23,7 @@ export function sseHandler(req, res) {
 
   res.write(`data: ${JSON.stringify({ type: 'connected', ts: Date.now() })}\n\n`);
   clients.add(res);
+  clientsByIp.set(ip, current + 1);
 
   let cleaned = false;
   const cleanup = () => {
@@ -18,6 +31,12 @@ export function sseHandler(req, res) {
     cleaned = true;
     clearInterval(heartbeat);
     clients.delete(res);
+    const remaining = (clientsByIp.get(ip) || 1) - 1;
+    if (remaining <= 0) {
+      clientsByIp.delete(ip);
+    } else {
+      clientsByIp.set(ip, remaining);
+    }
   };
 
   const heartbeat = setInterval(() => {

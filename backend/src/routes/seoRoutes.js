@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { Service, Post, CaseStudy } from '../models/index.js';
+import { Service, Location, Post, CaseStudy } from '../models/index.js';
 import { env } from '../config/env.js';
 import { asyncHandler } from '../utils/errors.js';
 
@@ -21,16 +21,42 @@ router.get(
   '/sitemap.xml',
   asyncHandler(async (_req, res) => {
     const base = env.siteUrl.replace(/\/$/, '');
-    const [services, posts, studies] = await Promise.all([
+    const today = new Date().toISOString().split('T')[0];
+    const [services, locations, posts, studies] = await Promise.all([
       Service.find({ status: 'published' }).select('slug updatedAt').lean(),
+      Location.find({ active: true }).select('slug updatedAt').lean(),
       Post.find({ status: 'published' }).select('slug updatedAt').lean(),
       CaseStudy.find({ status: 'published' }).select('slug updatedAt').lean(),
     ]);
 
-    const staticRoutes = ['', '/services', '/locations', '/about', '/blog', '/pricing', '/contact'];
+    const staticRoutes = [
+      '',
+      '/services',
+      '/locations',
+      '/about',
+      '/blog',
+      '/pricing',
+      '/contact',
+      '/privacy-policy',
+      '/terms',
+    ];
+
+    const serviceLocationUrls = [];
+    for (const s of services) {
+      const sMod = new Date(s.updatedAt).toISOString().split('T')[0];
+      serviceLocationUrls.push({ loc: `${base}/locations/${s.slug}`, lastmod: sMod });
+      for (const l of locations) {
+        const lMod = new Date(l.updatedAt).toISOString().split('T')[0];
+        serviceLocationUrls.push({
+          loc: `${base}/locations/${s.slug}/${l.slug}`,
+          lastmod: lMod > sMod ? lMod : sMod,
+        });
+      }
+    }
+
     const urls = [
-      ...staticRoutes.map((p) => ({ loc: `${base}${p || '/'}`, lastmod: new Date().toISOString().split('T')[0] })),
-      ...services.map((s) => ({ loc: `${base}/locations/${s.slug}`, lastmod: new Date(s.updatedAt).toISOString().split('T')[0] })),
+      ...staticRoutes.map((p) => ({ loc: `${base}${p || '/'}`, lastmod: today })),
+      ...serviceLocationUrls,
       ...posts.map((p) => ({ loc: `${base}/blog/${p.slug}`, lastmod: new Date(p.updatedAt).toISOString().split('T')[0] })),
       ...studies.map((c) => ({ loc: `${base}/case-studies/${c.slug}`, lastmod: new Date(c.updatedAt).toISOString().split('T')[0] })),
     ];

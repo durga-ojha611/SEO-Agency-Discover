@@ -12,6 +12,7 @@ import {
   CaseStudy,
   Testimonial,
   TeamMember,
+  Location,
   FAQ,
   Lead,
   LeadActivity,
@@ -54,7 +55,8 @@ async function runSeed() {
           { label: 'About Us', path: '/about', order: 3, isDropdown: false, enabled: true },
           { label: 'Blog', path: '/blog', order: 4, isDropdown: false, enabled: true },
           { label: 'Pricing', path: '/pricing', order: 5, isDropdown: false, enabled: true },
-          { label: 'Contact Us', path: '/contact', order: 6, isDropdown: false, enabled: true },
+          { label: 'Locations', path: '/locations', order: 6, isDropdown: false, enabled: true },
+          { label: 'Contact Us', path: '/contact', order: 7, isDropdown: false, enabled: true },
         ],
         ctaLabel: 'Get Free SEO Audit',
         ctaLink: '/contact?type=seo_audit',
@@ -66,18 +68,19 @@ async function runSeed() {
           { label: 'About Us', path: '/about' },
           { label: 'Blog', path: '/blog' },
           { label: 'Pricing', path: '/pricing' },
+          { label: 'Locations', path: '/locations' },
           { label: 'Contact Us', path: '/contact' },
         ],
         copyrightText: '© 2026 SEO Agency Discover. All rights reserved.',
-        privacyUrl: '/contact',
-        termsUrl: '/contact',
+        privacyUrl: '/privacy-policy',
+        termsUrl: '/terms',
       },
       contact: {
-        email: 'hello@seopro.example',
-        phone: '+91 98765 43210',
-        whatsapp: '919876543210',
-        whatsappMessage: 'Hi SEO Pro! I would like to request a free SEO audit for my website.',
-        address: 'Connaught Place, New Delhi, India',
+        email: 'info@seoagencydiscover.in',
+        phone: '+91 83970 43288',
+        whatsapp: '918397043288',
+        whatsappMessage: 'Hi SEO Agency Discover! I would like to request my free SEO audit.',
+        address: 'Delhi / NCR, India',
         workingHours: 'Mon – Sat: 9:00 AM – 7:00 PM IST',
       },
       socialLinks: {
@@ -774,6 +777,36 @@ async function runSeed() {
         page: 'contact',
         order: 8,
       },
+      {
+        question: 'How often do you publish new SEO guides and articles?',
+        answer: 'We regularly publish practical guides across technical SEO, local search, content strategy, e-commerce growth, and paid acquisition based on real questions from growing businesses.',
+        page: 'blog',
+        order: 1,
+      },
+      {
+        question: 'Can I apply these SEO strategies to my own website?',
+        answer: 'Yes. Every article is written in clear, step-by-step language so business owners and marketing teams can apply the checklists directly or use them to review their current agency work.',
+        page: 'blog',
+        order: 2,
+      },
+      {
+        question: 'How long does it take to see results from technical and content SEO?',
+        answer: 'Technical fixes and Google Business Profile updates often show early improvements within 4 to 8 weeks, while competitive keyword rankings and compounding organic leads typically build over 3 to 6 months.',
+        page: 'blog',
+        order: 3,
+      },
+      {
+        question: 'Do your guides cover local SEO, e-commerce, and paid ads?',
+        answer: 'Yes. Alongside organic SEO, our blog covers local map rankings, Shopify and e-commerce optimization, conversion improvements, and how to pair SEO with Google Ads and Meta Ads.',
+        page: 'blog',
+        order: 4,
+      },
+      {
+        question: 'Can your team audit my site and implement these recommendations?',
+        answer: 'Of course. Request a free SEO audit from our contact page and we will review your website, highlight priority issues, and share a clear action plan tailored to your business goals.',
+        page: 'blog',
+        order: 5,
+      },
     ]);
   }
 
@@ -964,9 +997,148 @@ async function runSeed() {
       },
       status: 'published',
     },
+    {
+      slug: 'locations',
+      title: 'Locations',
+      sections: [
+        {
+          key: 'hero',
+          type: 'hero',
+          order: 1,
+          enabled: true,
+          data: {
+            eyebrow: 'Locations',
+            heading: 'Our',
+            headingHighlight: 'Services',
+            description: 'Choose a service below to view the locations we serve.',
+          },
+        },
+        {
+          key: 'faqHeader',
+          type: 'faqHeader',
+          order: 2,
+          enabled: true,
+          data: {
+            eyebrow: 'Locations FAQ',
+            description: 'Answers about how we deliver our services across cities and regions in India.',
+          },
+        },
+        {
+          key: 'cta',
+          type: 'cta',
+          order: 3,
+          enabled: true,
+          data: {
+            heading: "Don't see your",
+            headingHighlight: 'city yet?',
+            description: 'We deliver remote SEO, ads, and website projects for businesses across India.',
+            buttonLabel: 'Get Free SEO Audit',
+            buttonLink: '/contact?type=seo_audit',
+          },
+        },
+      ],
+      seo: {
+        metaTitle: 'Our Services by Location | SEO Agency Discover',
+        metaDescription: 'Select a service to explore dedicated locations across India where we deliver SEO, paid ads, website development, and e-commerce growth.',
+      },
+      status: 'published',
+    },
+    {
+      slug: 'blog',
+      title: 'Blog',
+      sections: [
+        {
+          key: 'hero',
+          type: 'hero',
+          order: 1,
+          enabled: true,
+          data: {
+            eyebrow: 'Our Blogs',
+            heading: 'SEO Growth',
+            headingHighlight: 'Guides',
+            description: 'Practical SEO tips to help you rank higher and get more leads.',
+          },
+        },
+      ],
+      seo: {
+        metaTitle: 'Our Blogs | SEO Growth Guides',
+        metaDescription: 'Practical SEO tips and guides to help you rank higher and get more leads.',
+      },
+      status: 'published',
+    },
   ];
   for (const pg of pagesSeed) {
     await Page.findOneAndUpdate({ slug: pg.slug }, pg, { upsert: true });
+  }
+
+  // 11b. Locations (Delhi, Hyderabad, Mumbai)
+  const locationsSeed = [
+    {
+      name: 'Delhi',
+      slug: 'delhi',
+      state: 'Delhi / NCR',
+      cities: 'New Delhi, Noida, Gurugram, Faridabad, Ghaziabad',
+      shortDescription: 'Targeted search visibility, paid campaigns, and fast websites built for competitive businesses across Delhi & NCR.',
+      description: 'Delhi and the wider NCR region are home to some of India’s most competitive service, healthcare, real estate, B2B, and e-commerce markets. We tailor every campaign around local search intent, regional keyword opportunities, and high-converting landing pages so businesses across New Delhi, Noida, and Gurugram generate qualified enquiries consistently.',
+      imageUrl: '/images/location-delhi.jpg',
+      highlights: [
+        'Local visibility across Delhi, Noida & Gurugram',
+        'High-intent regional keyword targeting',
+        'Google Business Profile & map pack optimization',
+        'Clear monthly reporting tied to real enquiries',
+      ],
+      order: 1,
+      active: true,
+      seo: {
+        metaTitle: 'SEO & Digital Growth Services in Delhi / NCR | SEO Agency Discover',
+        metaDescription: 'Grow qualified enquiries in Delhi, Noida, Gurugram, and NCR with tailored SEO, ads, and website services.',
+      },
+    },
+    {
+      name: 'Hyderabad',
+      slug: 'hyderabad',
+      state: 'Telangana',
+      cities: 'HITEC City, Madhapur, Banjara Hills, Jubilee Hills, Secunderabad',
+      shortDescription: 'Focused digital growth strategies helping Hyderabad startups, SaaS teams, clinics, and brands win qualified leads.',
+      description: 'From fast-growing SaaS and IT firms in HITEC City and Madhapur to established clinics, retail stores, and service providers in Banjara Hills and Secunderabad, Hyderabad demands sharp technical execution and search-focused messaging. We help brands stand out in regional and national searches with transparent, outcome-driven campaigns.',
+      imageUrl: '/images/location-hyderabad.jpg',
+      highlights: [
+        'Tailored for HITEC City, Madhapur & Banjara Hills',
+        'Strong focus on B2B SaaS, healthcare & local brands',
+        'Technical performance & conversion-focused pages',
+        'Direct access to strategists and monthly reviews',
+      ],
+      order: 2,
+      active: true,
+      seo: {
+        metaTitle: 'SEO & Digital Growth Services in Hyderabad | SEO Agency Discover',
+        metaDescription: 'Tailored SEO, performance marketing, and website growth for businesses across Hyderabad, Telangana.',
+      },
+    },
+    {
+      name: 'Mumbai',
+      slug: 'mumbai',
+      state: 'Maharashtra',
+      cities: 'Mumbai, Bandra, Andheri, Navi Mumbai, Thane',
+      shortDescription: 'Scalable SEO, performance ads, and e-commerce growth designed for ambitious brands across Mumbai and MMR.',
+      description: 'Mumbai businesses compete in fast-moving D2C, finance, real estate, hospitality, and professional service categories. We align technical SEO, targeted content, paid acquisition, and responsive web experiences so brands across Mumbai, Navi Mumbai, and Thane turn search traffic into measurable sales and enquiries.',
+      imageUrl: '/images/location-mumbai.jpg',
+      highlights: [
+        'Coverage across Mumbai, Navi Mumbai & Thane',
+        'Built for D2C e-commerce, finance & service brands',
+        'Search-intent landing pages & conversion tuning',
+        'Transparent monthly KPIs and action roadmaps',
+      ],
+      order: 3,
+      active: true,
+      seo: {
+        metaTitle: 'SEO & Digital Growth Services in Mumbai | SEO Agency Discover',
+        metaDescription: 'Reach high-intent customers across Mumbai, Navi Mumbai, and Thane with SEO, ads, and website growth.',
+      },
+    },
+  ];
+  for (const loc of locationsSeed) {
+    await Location.findOneAndUpdate({ slug: loc.slug }, loc, { upsert: true, new: true });
   }
 
   // 12. Media records for seeded images

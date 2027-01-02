@@ -63,11 +63,12 @@ export const getPosts = asyncHandler(async (req, res) => {
   if (req.query.popular === 'true') filter.popular = true;
 
   if (req.query.search) {
-    const q = String(req.query.search).trim();
+    const q = String(req.query.search).trim().slice(0, 100);
     if (q) {
+      const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       filter.$or = [
-        { title: { $regex: q, $options: 'i' } },
-        { excerpt: { $regex: q, $options: 'i' } },
+        { title: { $regex: safe, $options: 'i' } },
+        { excerpt: { $regex: safe, $options: 'i' } },
       ];
     }
   }

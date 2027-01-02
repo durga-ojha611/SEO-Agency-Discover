@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { changePassword, login, logout, me } from '../controllers/authController.js';
+import { changeEmail, changePassword, login, logout, me } from '../controllers/authController.js';
 import * as admin from '../controllers/adminController.js';
 import { requireAdmin } from '../middleware/auth.js';
 import { loginLimiter } from '../middleware/rateLimiters.js';
@@ -12,6 +12,7 @@ router.post('/auth/login', loginLimiter, login);
 router.post('/auth/logout', logout);
 router.get('/auth/me', requireAdmin, me);
 router.post('/auth/change-password', requireAdmin, changePassword);
+router.post('/auth/change-email', requireAdmin, changeEmail);
 
 // All routes below require authenticated admin session
 router.use(requireAdmin);

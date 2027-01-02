@@ -151,7 +151,7 @@ export function Navbar() {
                             {services.map((svc) => (
                               <Link
                                 key={svc._id || svc.slug}
-                                to={`/locations/${svc.slug}`}
+                                to={`/locations/${svc.slug}/delhi`}
                                 onClick={() => setServicesOpen(false)}
                                 className="group/item flex items-center justify-between gap-2 rounded-xl px-4 py-3 text-[14px] font-semibold text-[#062450] transition hover:bg-[#EBF6FD] hover:text-[#0086D9]"
                               >
@@ -306,7 +306,7 @@ export function Navbar() {
                         {services.map((svc) => (
                           <Link
                             key={svc.slug}
-                            to={`/locations/${svc.slug}`}
+                            to={`/locations/${svc.slug}/delhi`}
                             onClick={() => setMobileOpen(false)}
                             className="rounded-lg px-2.5 py-2 text-sm font-medium text-[#334155] hover:bg-[#F4F7FB] hover:text-[#0086D9]"
                           >

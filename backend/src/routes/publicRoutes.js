@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import mongoose from 'mongoose';
 import {
   getPageBySlug,
   getServices,
@@ -32,7 +33,14 @@ router.use((_req, res, next) => {
   next();
 });
 
-router.get('/health', (_req, res) => res.json({ status: 'ok', timestamp: new Date().toISOString() }));
+router.get('/health', (_req, res) => {
+  const dbReady = mongoose.connection.readyState === 1;
+  res.status(dbReady ? 200 : 503).json({
+    status: dbReady ? 'ok' : 'degraded',
+    db: dbReady ? 'connected' : 'disconnected',
+    timestamp: new Date().toISOString(),
+  });
+});
 router.get('/pages/:slug', getPageBySlug);
 router.get('/services', getServices);
 router.get('/services/:slug', getServiceBySlug);

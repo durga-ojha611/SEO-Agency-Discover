@@ -40,6 +40,7 @@ export const adminApi = {
   logout: () => api.post('/admin/auth/logout').then((r) => r.data),
   me: () => api.get('/admin/auth/me').then((r) => r.data.data),
   changePassword: (payload) => api.post('/admin/auth/change-password', payload).then((r) => r.data),
+  changeEmail: (payload) => api.post('/admin/auth/change-email', payload).then((r) => r.data),
   dashboard: () => api.get('/admin/dashboard').then((r) => r.data.data),
 
   listLeads: (params) => api.get('/admin/leads', { params }).then((r) => r.data.data),
